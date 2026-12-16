@@ -12,8 +12,20 @@ android {
         applicationId = "app.wifiaps"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.2"
+    }
+
+    // Release key: WIFIAPS_KEYSTORE, WIFIAPS_KEYSTORE_PASSWORD and WIFIAPS_KEY_ALIAS in ~/.gradle/gradle.properties
+    // (never in this repo). Without them a release build is signed with the debug key, so a clone still builds.
+    val keystore = providers.gradleProperty("WIFIAPS_KEYSTORE").orNull
+    signingConfigs {
+        if (keystore != null) create("release") {
+            storeFile = file(keystore)
+            storePassword = providers.gradleProperty("WIFIAPS_KEYSTORE_PASSWORD").get()
+            keyAlias = providers.gradleProperty("WIFIAPS_KEY_ALIAS").getOrElse("wifiaps")
+            keyPassword = storePassword
+        }
     }
 
     buildTypes {
@@ -21,8 +33,9 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the debug key so the release APK installs without setting up a keystore.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug").also {
+                logger.warn("wifiaps: no WIFIAPS_KEYSTORE set, signing the release build with the debug key")
+            }
         }
     }
     compileOptions {

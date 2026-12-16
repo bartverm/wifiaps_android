@@ -24,4 +24,7 @@ User-facing docs are in README.md.
   SDK in `~/Android/Sdk`.
 - This machine is aarch64: aapt2 is x86-64 and runs under qemu-user with the x86-64 glibc/libgcc sysroot in
   `~/.local/opt/x86_64-sysroot` (from Arch packages glibc, gcc-libs, libgcc).
+- Release signing: `~/.android/wifiaps-release.jks`, password and alias in `~/.gradle/gradle.properties`
+  (`WIFIAPS_KEYSTORE*`). Never commit or print them. Releases from v0.2 on must be signed with this key, or
+  installs can't update. Bump `versionCode`/`versionName` in `app/build.gradle.kts` for each release.
 - There is no emulator here: say what was only built/unit-tested and what still needs trying on a phone.

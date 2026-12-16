@@ -37,8 +37,19 @@ Needs JDK 17 and the Android SDK (platform 35). With `local.properties` pointing
 ./gradlew assembleRelease        # app/build/outputs/apk/release/app-release.apk
 ```
 
-The release build is signed with the debug key, so it installs directly: copy the APK to the phone and open it
-(allow installing from that app), or `adb install -r app/build/outputs/apk/release/app-release.apk`.
+Install the APK by copying it to the phone and opening it (allow installing from that app), or with
+`adb install -r app/build/outputs/apk/release/app-release.apk`.
+
+Release builds are signed with the key named in `~/.gradle/gradle.properties` (never in this repo):
+
+```properties
+WIFIAPS_KEYSTORE=/path/to/wifiaps-release.jks
+WIFIAPS_KEYSTORE_PASSWORD=...
+WIFIAPS_KEY_ALIAS=wifiaps
+```
+
+Without these, the release build is signed with the debug key, which works for trying it out. An APK only installs
+over an existing install when it is signed with the same key.
 
 On an ARM64 Linux machine the SDK's `aapt2` is an x86-64 binary; it runs under qemu-user with an x86-64 glibc
 sysroot (`QEMU_LD_PREFIX`).
