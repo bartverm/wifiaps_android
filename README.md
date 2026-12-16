@@ -1,6 +1,6 @@
 # wifiaps for Android
 
-A phone version of [wifiaps](../wifiaps): a live list of every WiFi access point (BSSID) in range, where you give
+A phone version of [wifiaps](https://github.com/bartverm/wifiaps): a live list of every WiFi access point (BSSID) in range, where you give
 APs your own names, so you see "Living room" and "Office" instead of matching MAC addresses by hand.
 
 - One card per BSSID: your name (or the SSID), SSID, vendor, BSSID, band and channel, security, signal in dBm with
